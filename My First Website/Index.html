@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hannah | Home</title>
+  <meta name="description" content="Hannah's personal hobby site: projects, photos, and things I'm making.">
+
+  <!-- Fonts (optional: the site still looks good with the fallbacks if you're offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- Design tokens: change colors here and every page follows ---------- */
+    :root {
+      --bg: #13151c;          /* page background */
+      --surface: #1a1d26;     /* raised areas */
+      --line: #2a2e3a;        /* borders and dividers */
+      --text: #e8eaf0;        /* main text */
+      --muted: #9aa0b0;       /* secondary text */
+      --accent: #8ea6ff;      /* links, highlights */
+      --accent-ink: #0f1220;  /* text on accent buttons */
+
+      --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+      --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+      --max: 1080px;
+    }
+
+    /* ---------- Base ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { flex: 1; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(100% - 3rem, var(--max)); margin-inline: auto; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* ---------- Navigation (copy this block to every page) ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(19, 21, 28, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      letter-spacing: 0.01em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.98rem;
+      padding: 0.35rem 0;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a[aria-current="page"] {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--line);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.95rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      padding: clamp(4.5rem, 12vw, 9rem) 0 clamp(4rem, 9vw, 7rem);
+      background:
+        radial-gradient(60rem 28rem at 85% -10%, rgba(142, 166, 255, 0.12), transparent 60%);
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(3.4rem, 10vw, 7.5rem);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      margin: 0 0 1.75rem;
+      max-width: 14ch;
+    }
+    .hero p {
+      max-width: 52ch;
+      margin: 0 0 2.25rem;
+      color: var(--muted);
+      font-size: 1.2rem;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.6rem;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 1rem;
+      border: 1px solid var(--line);
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .btn:hover { border-color: var(--muted); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    .btn-primary:hover { background: #a4b7ff; border-color: #a4b7ff; }
+
+    /* ---------- Explore section ---------- */
+    .explore { padding: clamp(3.5rem, 7vw, 5.5rem) 0; border-top: 1px solid var(--line); }
+    .explore h2 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      margin: 0 0 2.5rem;
+    }
+    .explore-list { list-style: none; margin: 0; padding: 0; }
+    .explore-list li { border-top: 1px solid var(--line); }
+    .explore-list li:last-child { border-bottom: 1px solid var(--line); }
+    .explore-list a {
+      display: grid;
+      grid-template-columns: minmax(8rem, 14rem) 1fr auto;
+      align-items: baseline;
+      gap: 1.5rem;
+      padding: 1.5rem 0.25rem;
+      transition: padding 0.25s, background 0.25s;
+    }
+    .explore-list a:hover { padding-left: 1rem; background: var(--surface); }
+    .explore-list .name { font-family: var(--font-display); font-size: 1.75rem; }
+    .explore-list .desc { color: var(--muted); }
+    .explore-list .go { color: var(--accent); font-size: 0.95rem; }
+
+    /* ---------- Footer (copy this block to every page) ---------- */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 2.5rem 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+    .footer-links a:hover { color: var(--text); }
+
+    /* ---------- Small screens ---------- */
+    @media (max-width: 760px) {
+      .nav-toggle { display: inline-block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        padding: 0.5rem 1.5rem 1rem;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; padding: 0.8rem 0; border-bottom: none; }
+      .explore-list a { grid-template-columns: 1fr; gap: 0.25rem; }
+      .explore-list .go { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== NAVIGATION (same on every page; move aria-current to the active page) ===== -->
+  <header class="site-header">
+    <div class="wrap nav">
+      <a href="index.html" class="logo">Hannah</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="wrap">
+        <h1>Hi, I'm Hannah.</h1>
+        <p>
+          I'm a college student, and this is where I share what I make in my free time.
+          Take a look at my projects, browse my photos, or say hello.
+        </p>
+        <div class="actions">
+          <a href="portfolio.html" class="btn btn-primary">View my portfolio</a>
+          <a href="about.html" class="btn">About me</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EXPLORE ===== -->
+    <section class="explore">
+      <div class="wrap">
+        <h2>Explore the site</h2>
+        <ul class="explore-list">
+          <li>
+            <a href="about.html">
+              <span class="name">About</span>
+              <span class="desc">Who I am and how my hobby got started.</span>
+              <span class="go">Read more</span>
+            </a>
+          </li>
+          <li>
+            <a href="portfolio.html">
+              <span class="name">Portfolio</span>
+              <span class="desc">A collection of projects I'm proud of.</span>
+              <span class="go">See projects</span>
+            </a>
+          </li>
+          <li>
+            <a href="gallery.html">
+              <span class="name">Gallery</span>
+              <span class="desc">Photos and visuals from my work and adventures.</span>
+              <span class="go">Browse photos</span>
+            </a>
+          </li>
+          <li>
+            <a href="contact.html">
+              <span class="name">Contact</span>
+              <span class="desc">Questions, ideas, or collaborations are welcome.</span>
+              <span class="go">Get in touch</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p style="margin:0">&copy; 2026 Hannah. All rights reserved.</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Opens and closes the menu on phones -->
+  <script>
+    const toggle = document.querySelector('.nav-toggle');
+    const links = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+  </script>
+</body>
+</html>

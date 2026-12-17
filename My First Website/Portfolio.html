@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hannah | Portfolio</title>
+  <meta name="description" content="Hannah's portfolio: six common horse breeds that made a huge impact on history.">
+
+  <!-- Fonts (optional: the site still looks good with the fallbacks if you're offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- Design tokens: change colors here and every page follows ---------- */
+    :root {
+      --bg: #13151c;          /* page background */
+      --surface: #1a1d26;     /* raised areas */
+      --line: #2a2e3a;        /* borders and dividers */
+      --text: #e8eaf0;        /* main text */
+      --muted: #9aa0b0;       /* secondary text */
+      --accent: #8ea6ff;      /* links, highlights */
+      --accent-ink: #0f1220;  /* text on accent buttons */
+
+      --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+      --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+      --max: 1080px;
+    }
+
+    /* ---------- Base ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.lightbox-open { overflow: hidden; }   /* stops the page scrolling behind the viewer */
+    main { flex: 1; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(100% - 3rem, var(--max)); margin-inline: auto; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* ---------- Navigation (copy this block to every page) ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(19, 21, 28, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      letter-spacing: 0.01em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.98rem;
+      padding: 0.35rem 0;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a[aria-current="page"] {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--line);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.95rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* ---------- Banner ---------- */
+    .banner {
+      height: 300px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1f2a5c 0%, #2b3a8a 50%, #3a2f7a 100%);
+      /* To use a real photo later, replace the line above with:
+         background: url("images/Banner.jpg") center / cover no-repeat; */
+    }
+    .banner h1 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      text-align: center;
+      margin: 0;
+    }
+
+    /* ---------- Intro ---------- */
+    .intro {
+      text-align: center;
+      padding: clamp(3rem, 6vw, 4.5rem) 0 0;
+    }
+    .intro p {
+      max-width: 48ch;
+      margin: 0 auto;
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    /* ---------- Card grid: 3 columns on desktop ---------- */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+      padding: clamp(2.5rem, 5vw, 3.5rem) 0 clamp(3.5rem, 7vw, 5.5rem);
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    /* The image is a button so it works with the keyboard too */
+    .thumb {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      padding: 0;
+      border: 0;
+      overflow: hidden;
+      background: #d1d5db;
+      cursor: zoom-in;
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;          /* fills the frame without stretching */
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .card:hover .thumb img { transform: scale(1.05); }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 1.4rem 1.4rem 1.5rem;
+    }
+    .card-body h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 0 0 0.5rem;
+    }
+    .card-body p {
+      margin: 0 0 1.4rem;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+    .card-btn {
+      align-self: flex-start;
+      margin-top: auto;
+      padding: 0.5rem 1.1rem;
+      background: none;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      color: var(--accent);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .card-btn:hover { background: var(--accent); color: var(--accent-ink); }
+
+    /* ---------- Lightbox (the enlarged view) ---------- */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 4.5rem 1rem 4rem;
+      background: rgba(8, 9, 13, 0.94);
+      overflow-y: auto;
+    }
+    .lightbox.open { display: flex; }
+
+    .lightbox figure {
+      margin: auto;
+      max-width: min(1000px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+    .lightbox img {
+      display: block;
+      max-width: 100%;
+      max-height: calc(100vh - 20rem);
+      min-height: 12rem;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    }
+    .lightbox figcaption {
+      max-width: 62ch;
+      text-align: center;
+    }
+    .lightbox figcaption strong {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.75rem;
+      margin-bottom: 0.35rem;
+    }
+    .lightbox figcaption p {
+      margin: 0 0 0.6rem;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .lightbox figcaption small { color: var(--muted); font-size: 0.85rem; }
+
+    .lb-btn {
+      position: fixed;
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: rgba(26, 29, 38, 0.95);
+      color: var(--text);
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .lb-btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .lb-close { top: 1rem; right: 1rem; }
+    .lb-prev  { left: 1rem;  top: 50%; transform: translateY(-50%); }
+    .lb-next  { right: 1rem; top: 50%; transform: translateY(-50%); }
+
+    /* ---------- Footer (copy this block to every page) ---------- */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 2.5rem 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+    .footer-links a:hover { color: var(--text); }
+
+    /* ---------- Smaller screens ---------- */
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 760px) {
+      .nav-toggle { display: inline-block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        padding: 0.5rem 1.5rem 1rem;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; padding: 0.8rem 0; border-bottom: none; }
+
+      /* Arrows move to the bottom corners so they don't cover the photo */
+      .lb-prev, .lb-next { top: auto; bottom: 0.9rem; transform: none; }
+      .lightbox img { max-height: 45vh; }
+    }
+
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+      .card:hover { transform: none; }
+      .card:hover .thumb img { transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== NAVIGATION (same on every page; move aria-current to the active page) ===== -->
+  <header class="site-header">
+    <div class="wrap nav">
+      <a href="index.html" class="logo">Hannah</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="portfolio.html" aria-current="page">Portfolio</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== BANNER ===== -->
+    <section class="banner">
+      <h1>My Portfolio</h1>
+    </section>
+
+    <!-- ===== INTRO ===== -->
+    <section class="wrap intro">
+      <p>Horses of Our History: The six common breeds of horses that made a huge impact.</p>
+    </section>
+
+    <!-- ===== CARD GRID (6 breeds, 2 rows of 3) ===== -->
+    <section class="wrap grid" aria-label="Horse breed portfolio">
+
+      <!-- Card 1: Thoroughbred -->
+      <article class="card">
+        <button class="thumb" type="button" aria-label="Enlarge Thoroughbred artwork">
+          <img src="images/thoroughbred.jpg" alt="Artwork of a Thoroughbred horse" loading="lazy">
+        </button>
+        <div class="card-body">
+          <h2>Thoroughbred</h2>
+          <p>Thoroughbred horses are known for their agility and speed, leading to the modern racing world. These horses were also used in early military and later bred amongst slower heavier breeds to refine the offspring.</p>
+          <button class="card-btn" type="button">View Project</button>
+        </div>
+      </article>
+
+      <!-- Card 2: Quarter Horse -->
+      <article class="card">
+        <button class="thumb" type="button" aria-label="Enlarge Quarter Horse artwork">
+          <img src="images/Quarter.jpg" alt="Artwork of an American Quarter Horse" loading="lazy">
+        </button>
+        <div class="card-body">
+          <h2>Quarter Horse</h2>
+          <p>American Quarter Horses are the most popular breed of horse, being the offspring of English breeds and Spanish breeds. Known for their explosive power, intelligence, and quick learning; leading them to be both racehorses as well as working horses.</p>
+          <button class="card-btn" type="button">View Project</button>
+        </div>
+      </article>
+
+      <!-- Card 3: Morgan -->
+      <article class="card">
+        <button class="thumb" type="button" aria-label="Enlarge Morgan artwork">
+          <img src="images/Morgan.jpg" alt="Artwork of a Morgan horse" loading="lazy">
+        </button>
+        <div class="card-body">
+          <h2>Morgan</h2>
+          <p>Morgans are known for having long muscular legs and thin builds. This led them to crush almost all fields including working fields and transportation fields.</p>
+          <button class="card-btn" type="button">View Project</button>
+        </div>
+      </article>
+
+      <!-- Card 4: Clydesdale -->
+      <article class="card">
+        <button class="thumb" type="button" aria-label="Enlarge Clydesdale artwork">
+          <img src="images/Clydesdale.jpg" alt="Artwork of a Clydesdale horse" loading="lazy">
+        </button>
+        <div class="card-body">
+          <h2>Clydesdale</h2>
+          <p>Clydesdales are known for their muscular shorter bodies and strong legs with long fur on them. Clydesdales dominate pulling wagons, farm work, and are an overall powerhouse.</p>
+          <button class="card-btn" type="button">View Project</button>
+        </div>
+      </article>
+
+      <!-- Card 5: Paint -->
+      <article class="card">
+        <button class="thumb" type="button" aria-label="Enlarge Paint horse artwork">
+          <img src="images/Paint.jpg" alt="Artwork of an American Paint horse" loading="lazy">
+        </button>
+        <div class="card-body">
+          <h2>Paint</h2>
+          <p>American Paint horses are known for their two-colored coats that resemble paint splotches, as well as their agile bodies. American Paints share a bloodline with the American Quarter Horse and Thoroughbreds, making them very agile and intelligent with lots of stamina.</p>
+          <button class="card-btn" type="button">View Project</button>
+        </div>
+      </article>
+
+      <!-- Card 6: Appaloosa -->
+      <article class="card">
+        <button class="thumb" type="button" aria-label="Enlarge Appaloosa artwork">
+          <img src="images/Appy.jpg" alt="Artwork of an Appaloosa horse" loading="lazy">
+        </button>
+        <div class="card-body">
+          <h2>Appaloosa</h2>
+          <p>Appaloosa horses are known for their spotted coats, contributing to their natural camouflage. Appaloosas are very agile, intelligent and have great endurance; making them great at lengthy journeys.</p>
+          <button class="card-btn" type="button">View Project</button>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- ===== LIGHTBOX (the enlarged view; filled in by the script below) ===== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged artwork">
+    <button class="lb-btn lb-close" type="button" aria-label="Close">&times;</button>
+    <button class="lb-btn lb-prev" type="button" aria-label="Previous artwork">&#8249;</button>
+    <figure>
+      <img id="lb-img" src="" alt="">
+      <figcaption>
+        <strong id="lb-title"></strong>
+        <p id="lb-text"></p>
+        <small id="lb-count"></small>
+      </figcaption>
+    </figure>
+    <button class="lb-btn lb-next" type="button" aria-label="Next artwork">&#8250;</button>
+  </div>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p style="margin:0">&copy; 2026 Hannah. All rights reserved.</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    /* ----- Opens and closes the menu on phones ----- */
+    const toggle = document.querySelector('.nav-toggle');
+    const links = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+
+    /* ----- Enlarged viewer ----- */
+    const cards    = Array.from(document.querySelectorAll('.card'));
+    const lightbox = document.getElementById('lightbox');
+    const lbImg    = document.getElementById('lb-img');
+    const lbTitle  = document.getElementById('lb-title');
+    const lbText   = document.getElementById('lb-text');
+    const lbCount  = document.getElementById('lb-count');
+    const closeBtn = lightbox.querySelector('.lb-close');
+    const prevBtn  = lightbox.querySelector('.lb-prev');
+    const nextBtn  = lightbox.querySelector('.lb-next');
+    let current = 0;
+
+    function show(index) {
+      current = (index + cards.length) % cards.length;   // wraps around at the ends
+      const card = cards[current];
+      const img = card.querySelector('img');
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lbTitle.textContent = card.querySelector('h2').textContent;
+      lbText.textContent = card.querySelector('p').textContent;
+      lbCount.textContent = (current + 1) + ' of ' + cards.length;
+    }
+
+    function openLightbox(index) {
+      show(index);
+      lightbox.classList.add('open');
+      lightbox.scrollTop = 0;
+      document.body.classList.add('lightbox-open');
+      closeBtn.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.classList.remove('lightbox-open');
+      cards[current].querySelector('.thumb').focus();   // returns focus to the card you opened
+    }
+
+    // Both the image and the "View Project" button open the viewer
+    cards.forEach((card, i) => {
+      card.querySelector('.thumb').addEventListener('click', () => openLightbox(i));
+      card.querySelector('.card-btn').addEventListener('click', () => openLightbox(i));
+    });
+
+    closeBtn.addEventListener('click', closeLightbox);
+    prevBtn.addEventListener('click', () => show(current - 1));
+    nextBtn.addEventListener('click', () => show(current + 1));
+
+    // Clicking the dark background (not the photo or text) closes the viewer
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    // Keyboard: Esc closes, arrow keys move between breeds
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') show(current - 1);
+      if (e.key === 'ArrowRight') show(current + 1);
+    });
+  </script>
+</body>
+</html>
