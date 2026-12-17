@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hannah | Contact</title>
+  <meta name="description" content="Contact Hannah with questions, stories, or input about horses and her work.">
+
+  <!-- Fonts (optional: the site still looks good with the fallbacks if you're offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- Design tokens: change colors here and every page follows ---------- */
+    :root {
+      --bg: #13151c;          /* page background */
+      --surface: #1a1d26;     /* raised areas */
+      --line: #2a2e3a;        /* borders and dividers */
+      --text: #e8eaf0;        /* main text */
+      --muted: #9aa0b0;       /* secondary text */
+      --accent: #8ea6ff;      /* links, highlights */
+      --accent-ink: #0f1220;  /* text on accent buttons */
+
+      --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+      --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+      --max: 1080px;
+    }
+
+    /* ---------- Base ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { flex: 1; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(100% - 3rem, var(--max)); margin-inline: auto; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* ---------- Navigation (copy this block to every page) ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(19, 21, 28, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      letter-spacing: 0.01em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.98rem;
+      padding: 0.35rem 0;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a[aria-current="page"] {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--line);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.95rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* ---------- Banner ---------- */
+    .banner {
+      height: 280px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1f2a5c 0%, #2b3a8a 50%, #3a2f7a 100%);
+      /* To use a real photo later, replace the line above with:
+         background: url("images/banner.jpg") center / cover no-repeat; */
+    }
+    .banner h1 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      text-align: center;
+      margin: 0;
+    }
+
+    /* ---------- Contact section: centered, max 600px ---------- */
+    .contact {
+      max-width: 600px;
+      width: min(100% - 3rem, 600px);
+      margin: 0 auto;
+      padding: clamp(3rem, 6vw, 4.5rem) 0 clamp(3.5rem, 7vw, 5.5rem);
+    }
+    .contact h2 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(2.25rem, 5vw, 3.25rem);
+      line-height: 1.05;
+      text-align: center;
+      margin: 0 0 1rem;
+    }
+    .contact .lead {
+      text-align: center;
+      color: var(--muted);
+      margin: 0 auto 2.5rem;
+      max-width: 44ch;
+    }
+    .contact .lead a {
+      color: var(--accent);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .contact .lead a:hover { border-bottom-color: var(--accent); }
+
+    /* ---------- Form ---------- */
+    .field { margin-bottom: 1.4rem; }
+    .field label {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-bottom: 0.45rem;
+    }
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font: inherit;
+      font-size: 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .field textarea { resize: vertical; min-height: 7rem; }
+    .field input::placeholder,
+    .field textarea::placeholder { color: #6b7280; }
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(142, 166, 255, 0.22);
+    }
+
+    .submit {
+      display: block;
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.9rem 1.6rem;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .submit:hover { background: #a4b7ff; border-color: #a4b7ff; }
+
+    /* ---------- Footer (copy this block to every page) ---------- */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 2.5rem 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+    .footer-links a:hover { color: var(--text); }
+
+    /* ---------- Small screens ---------- */
+    @media (max-width: 760px) {
+      .nav-toggle { display: inline-block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        padding: 0.5rem 1.5rem 1rem;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; padding: 0.8rem 0; border-bottom: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== NAVIGATION (same on every page; move aria-current to the active page) ===== -->
+  <header class="site-header">
+    <div class="wrap nav">
+      <a href="index.html" class="logo">Hannah</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== BANNER ===== -->
+    <section class="banner">
+      <h1>Get In Touch</h1>
+    </section>
+
+    <!-- ===== CONTACT FORM ===== -->
+    <section class="contact">
+      <h2>Let’s Connect</h2>
+      <p class="lead">
+        Let us know if you have any questions, stories, or input!
+        You can also email me directly at
+        <a href="mailto:hannah.clark.st72@gbcnv.edu">hannah.clark.st72@gbcnv.edu</a>.
+      </p>
+
+      <!-- This form opens the visitor's email app with their message filled in.
+           See the notes after the code if you want it to send without an email app. -->
+      <form action="mailto:hannah.clark.st72@gbcnv.edu" method="post" enctype="text/plain">
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="Name" placeholder="Your name" required>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="Email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="field">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" name="Subject" placeholder="What is this about?" required>
+        </div>
+
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="Message" rows="4" placeholder="Write your message here" required></textarea>
+        </div>
+
+        <button type="submit" class="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p style="margin:0">&copy; 2026 Hannah. All rights reserved.</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Opens and closes the menu on phones -->
+  <script>
+    const toggle = document.querySelector('.nav-toggle');
+    const links = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+  </script>
+</body>
+</html>
